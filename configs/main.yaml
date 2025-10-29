@@ -1,0 +1,42 @@
+defaults:
+  - _self_
+  - experiment: null
+
+seed: 0
+
+if_train: True
+if_test: True
+if_sample: True
+
+load_model_path: "-"
+save_prefix: "-"
+
+workdir: null
+device: null
+
+now: ${now:'%m%d-%H-%M-%S'}
+calculate_mesh_nll_bunny_spot: False
+calculate_mesh_nll_earth: False
+
+training:
+  hidden_layers: [512, 512, 512, 512, 512]
+  network_mode: MLP
+  activation: SiLU
+
+  nll_K: 100
+  nll_bs: 50
+  record_val_nll_freq: 50
+  val_freq: -1
+  min_checkpoint_epoch_ratio: 0.
+
+sample:
+  sample_num: 2000
+
+optim:
+  lr: 0.0005
+
+hydra:
+  run:
+    dir: ./run/hydra
+  sweep:
+    dir: ./run/hydra

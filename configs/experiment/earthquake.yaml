@@ -1,0 +1,28 @@
+# @package _global_
+problem:
+  runner: S2Runner
+  manifold: S2
+  dataset: earthquake
+
+training:
+  hidden_layers: [512, 512, 512, 512, 512]
+  batch_size: 512
+  n_epochs: 20000
+  update_training_set_path_freq: 1
+  record_val_nll_freq: 100
+  nll_K: 100
+  nll_bs: 50
+  grid_size: 50
+  include_unseen_data_in_training: false
+
+optim:
+  lr: 0.0005
+
+model:
+  sigma_min: 0.01
+  sigma_max: 1.0
+  T: 4.0
+  N: 400
+
+
+

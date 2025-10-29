@@ -1,0 +1,26 @@
+# @package _global_
+problem:
+  runner: SOnRunner
+  manifold: SOn
+  mat_dim: 10
+  dataset: SO10_3w
+
+sample:
+  sample_num: 10000
+
+training:
+  hidden_layers: [512, 512, 512]
+  batch_size: 512
+  n_epochs: 2000
+  update_training_set_path_freq: 100
+
+optim:
+  lr: 0.0005
+
+model:
+  sigma_min: 0.2
+  sigma_max: 2.0
+  N: 500
+  T: 1.0
+
+

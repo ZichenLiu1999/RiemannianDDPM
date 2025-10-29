@@ -1,0 +1,26 @@
+# @package _global_
+problem:
+  runner: MDRunner
+  manifold: MD
+  dataset: dipeptide
+
+sample:
+  sample_num: 8000
+
+training:
+  hidden_layers: [512, 512, 512, 512, 512]
+  network_mode: EMLP
+  batch_size: 512
+  n_epochs: 5000
+  update_training_set_path_freq: 100
+  kappa: 50.
+
+optim:
+  lr: 0.0005
+
+model:
+  sigma_min: 1.
+  sigma_max: 1.
+  N: 200
+  T: 0.1
+

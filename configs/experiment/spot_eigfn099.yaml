@@ -1,0 +1,28 @@
+# @package _global_
+problem:
+  runner: SDFRunner
+  manifold: SDF
+  dataset: spot_eigfn099
+
+sample:
+  sample_num: 20000
+
+training:
+  hidden_layers: [256, 256, 256, 256, 256]
+  batch_size: 2048
+  n_epochs: 2000
+  update_training_set_path_freq: 100
+  nll_K: 50
+  nll_bs: 100
+  min_checkpoint_epoch_ratio: 0.4
+
+optim:
+  lr: 0.0005
+
+model:
+  sigma_min: 0.1
+  sigma_max: 0.1
+  N: 300
+  T: 3.0
+
+
