@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import torch
 import numpy as np
 import os
+import time
 import tensorboardX
 from sampling import SDE_sampler_manifolds
 from utils import (
@@ -13,6 +14,7 @@ from utils import (
     check_memory,
     ExponentialMovingAverage)
 import manifolds
+from torch.func import vjp, jvp, vmap, jacrev
 
 
 class BasicRunner:
@@ -35,7 +37,9 @@ class BasicRunner:
             self.manifold = manifolds.Manifold_Sphere(dim=2)
         elif self.config.problem.manifold == "SOn":
             self.manifold = manifolds.Manifold_SOn(self.config.problem.mat_dim)
-        elif self.config.problem.manifold=="SDF":
+        elif self.config.problem.manifold == "SOnTrans":
+            self.manifold = manifolds.Manifold_SOnTrans(self.config.problem.mat_dim)
+        elif self.config.problem.manifold == "SDF":
             self.obj = self.dataset_name.split('_')[0]
             self.sdf_model_path = f'./constraint/model/{self.obj}_whole_sdf.pt'
             mesh_path = f"./data/{self.obj}/{self.obj}_mesh_simple.ply"
@@ -44,6 +48,8 @@ class BasicRunner:
             self.manifold.model.to(self.device)
         elif self.config.problem.manifold == "MD":
             self.manifold = manifolds.Manifold_MD()
+        elif self.config.problem.manifold == "Hamilton":
+            self.manifold = manifolds.Manifold_Hamilton(coor_dim=self.config.problem.coor_dim)
         else:
             raise NotImplementedError
 
