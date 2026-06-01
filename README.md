@@ -1,7 +1,8 @@
 # Riemannian Denoising Diffusion Probabilistic Models
 
-This is the code Repository for the paper `Riemannian Denoising Diffusion Probabilistic Models`.
+This is the code Repository for the paper [Riemannian Denoising Diffusion Probabilistic Models](https://intlpress.com/JDetail/2051493707464495105). 
 
+[![arXiv](https://img.shields.io/badge/arXiv-2505.04338-b31b1b)](https://arxiv.org/abs/2505.04338)
 
 ## Dependencies
 RDDPM is built in Python 3.8 using PyTorch 2.2.0. Please use the following command to install the requirements:
@@ -80,3 +81,17 @@ Train the models with:
 python main.py --multirun experiment=dipeptide
 ```
 
+
+## Citation
+
+```bibtex
+@article{Liu2026Riemannian,
+  author    = {Liu, Zichen and Zhang, Wei and Sch{\"u}tte, Christof and Li, Tiejun},
+  title     = {Riemannian denoising diffusion probabilistic models},
+  journal   = {Communications in Mathematical Sciences},
+  volume    = {24},
+  number    = {5},
+  pages     = {1267--1295},
+  year      = {2026},
+}
+```
